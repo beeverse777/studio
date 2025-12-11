@@ -80,7 +80,7 @@ const VibeyPet = ({ mood, completedQuests, totalQuests, skin, accessory }: Vibey
   };
 
   return (
-    <div className="relative w-64 h-64 md:w-80 md:h-80" aria-label={`Vibey is feeling ${mood}`}>
+    <div className="relative w-64 h-64 md:w-80 md:h-80 cursor-pointer" aria-label={`Vibey is feeling ${mood}`}>
       {mood === 'anxious' && (
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="w-full h-full rounded-full bg-yellow-400/10 animate-ping" />

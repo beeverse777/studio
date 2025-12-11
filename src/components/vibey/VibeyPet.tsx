@@ -41,7 +41,13 @@ const moodColors: Record<Mood, { body: string; shadow: string }> = {
 
 const VibeyPet = ({ mood, completedQuests, totalQuests, skin, accessory }: VibeyPetProps) => {
   const healthPercentage = totalQuests > 0 ? completedQuests / totalQuests : 1;
-  const petColor = useMemo(() => moodColors[mood] || moodColors.neutral, [mood]);
+  
+  const petColor = useMemo(() => {
+    if (mood === 'happy' && (mood === 'sad' || mood === 'angry')) {
+      return moodColors.happy;
+    }
+    return moodColors[mood] || moodColors.neutral;
+  }, [mood]);
 
   const petProps: PetProps = {
     mood,

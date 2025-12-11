@@ -18,6 +18,8 @@ import type { Skin, Accessory } from '@/components/vibey/VibeyPet';
 import PetHouse from '@/components/vibey/PetHouse';
 import PlayBall from '@/components/vibey/PlayBall';
 import VibePointsDisplay from '@/components/vibey/VibePointsDisplay';
+import BasketballMinigame from '@/components/vibey/minigames/BasketballMinigame';
+
 
 export type Mood = 'happy' | 'sad' | 'angry' | 'anxious' | 'neutral';
 export type Quest = { id: number; text: string; completed: boolean };
@@ -42,6 +44,7 @@ export default function Home() {
   const [isMoodSheetOpen, setMoodSheetOpen] = useState(false);
   const [isQuestsSheetOpen, setQuestsSheetOpen] = useState(false);
   const [isCustomizationSheetOpen, setCustomizationSheetOpen] = useState(false);
+  const [isMinigameActive, setIsMinigameActive] = useState(false);
 
   const [pointAnimKey, setPointAnimKey] = useState(0);
   const [pointAnimValue, setPointAnimValue] = useState(0);
@@ -127,6 +130,15 @@ export default function Home() {
     });
   };
 
+  const onScore = (points: number) => {
+    setVibePoints(prev => prev + points);
+    triggerPointsAnimation(points);
+    toast({
+      title: "Swish!",
+      description: `You earned ${points} Vibe Points!`,
+    });
+  };
+
   const completedQuestsCount = quests.filter(q => q.completed).length;
 
   useEffect(() => {
@@ -176,7 +188,7 @@ export default function Home() {
           </div>
         </div>
         <PetNameEditor petName={petName} setPetName={setPetName} />
-        <PlayBall />
+        {isMinigameActive ? <BasketballMinigame onScore={onScore} /> : <PlayBall />}
       </main>
 
       <QuickActionBar 
@@ -184,6 +196,8 @@ export default function Home() {
         onQuestsOpen={() => setQuestsSheetOpen(true)}
         onShopOpen={() => setCustomizationSheetOpen(true)}
         onFeedPet={handleFeedPet}
+        onMinigameToggle={() => setIsMinigameActive(!isMinigameActive)}
+        isMinigameActive={isMinigameActive}
       />
 
       <MoodCheckInSheet

@@ -23,11 +23,13 @@ interface CustomizationSheetProps {
 const skins: { id: Skin; name: string }[] = [
   { id: 'default', name: 'Default' },
   { id: 'turtle', name: 'Turtle' },
+  { id: 'cat', name: 'Cat' },
 ];
 
 const accessories: { id: Accessory; name: string }[] = [
   { id: 'none', name: 'None' },
   { id: 'hat', name: 'Hat' },
+  { id: 'glasses', name: 'Glasses' },
 ];
 
 const CustomizationSheet = ({

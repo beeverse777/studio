@@ -5,10 +5,12 @@ import { cn } from '@/lib/utils';
 import type { Mood } from '@/app/page';
 import DefaultPet from '@/components/vibey/pets/DefaultPet';
 import TurtlePet from '@/components/vibey/pets/TurtlePet';
+import CatPet from '@/components/vibey/pets/CatPet';
 import Hat from '@/components/vibey/accessories/Hat';
+import Glasses from '@/components/vibey/accessories/Glasses';
 
-export type Skin = 'default' | 'turtle';
-export type Accessory = 'none' | 'hat';
+export type Skin = 'default' | 'turtle' | 'cat';
+export type Accessory = 'none' | 'hat' | 'glasses';
 
 export interface PetProps {
   mood: Mood;
@@ -50,6 +52,8 @@ const VibeyPet = ({ mood, completedQuests, totalQuests, skin, accessory }: Vibey
     switch (skin) {
       case 'turtle':
         return <TurtlePet {...petProps} />;
+      case 'cat':
+        return <CatPet {...petProps} />;
       default:
         return <DefaultPet {...petProps} />;
     }
@@ -59,6 +63,8 @@ const VibeyPet = ({ mood, completedQuests, totalQuests, skin, accessory }: Vibey
     switch (accessory) {
       case 'hat':
         return <Hat />;
+      case 'glasses':
+        return <Glasses />;
       default:
         return null;
     }

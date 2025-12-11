@@ -25,6 +25,7 @@ const skins: { id: Skin; name: string }[] = [
   { id: 'turtle', name: 'Turtle' },
   { id: 'cat', name: 'Cat' },
   { id: 'bear', name: 'Bear' },
+  { id: 'dog', name: 'Dog' },
 ];
 
 const accessories: { id: Accessory; name: string }[] = [

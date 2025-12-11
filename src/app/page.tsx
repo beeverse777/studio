@@ -15,6 +15,8 @@ import QuickActionBar from '@/components/vibey/QuickActionBar';
 import CustomizationSheet from '@/components/vibey/CustomizationSheet';
 import SplashScreen from '@/components/vibey/SplashScreen';
 import type { Skin, Accessory } from '@/components/vibey/VibeyPet';
+import PetHouse from '@/components/vibey/PetHouse';
+import PlayBall from '@/components/vibey/PlayBall';
 
 export type Mood = 'happy' | 'sad' | 'angry' | 'anxious' | 'neutral';
 export type Quest = { id: number; text: string; completed: boolean };
@@ -140,15 +142,19 @@ export default function Home() {
       <main className="flex flex-col items-center justify-center flex-grow w-full h-full pt-16 md:pt-24">
         <div className="relative">
           <PointsAnimation key={pointAnimKey} points={pointAnimValue} />
-          <VibeyPet 
-            mood={mood} 
-            completedQuests={completedQuestsCount} 
-            totalQuests={quests.length}
-            skin={currentSkin}
-            accessory={activeAccessory}
-          />
+          <PetHouse />
+          <div className="relative z-10">
+            <VibeyPet 
+              mood={mood} 
+              completedQuests={completedQuestsCount} 
+              totalQuests={quests.length}
+              skin={currentSkin}
+              accessory={activeAccessory}
+            />
+          </div>
         </div>
         <PetNameEditor petName={petName} setPetName={setPetName} />
+        <PlayBall />
       </main>
 
       <QuickActionBar 

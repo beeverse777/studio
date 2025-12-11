@@ -45,6 +45,7 @@ export default function Home() {
   const [pointAnimValue, setPointAnimValue] = useState(0);
 
   const [isPetting, setIsPetting] = useState(false);
+  const [isEating, setIsEating] = useState(false);
 
   const triggerPointsAnimation = (points: number) => {
     setPointAnimValue(points);
@@ -113,6 +114,18 @@ export default function Home() {
     setTimeout(() => setIsPetting(false), 1000);
   };
   
+  const handleFeedPet = () => {
+    const points = 5;
+    setHappinessLevel(prev => Math.min(100, prev + points));
+    triggerPointsAnimation(points);
+    setIsEating(true);
+    setTimeout(() => setIsEating(false), 1500);
+    toast({
+      title: 'Yum!',
+      description: `You earned ${points} Vibe Points for feeding your pet.`,
+    });
+  };
+
   const completedQuestsCount = quests.filter(q => q.completed).length;
 
   useEffect(() => {
@@ -152,7 +165,7 @@ export default function Home() {
           <PetHouse />
           <div className="relative z-10" onClick={handlePet}>
             <VibeyPet 
-              mood={isPetting ? 'happy' : mood} 
+              mood={isPetting || isEating ? 'happy' : mood} 
               completedQuests={completedQuestsCount} 
               totalQuests={quests.length}
               skin={currentSkin}
@@ -168,6 +181,7 @@ export default function Home() {
         onJournalOpen={() => setMoodSheetOpen(true)}
         onQuestsOpen={() => setQuestsSheetOpen(true)}
         onShopOpen={() => setCustomizationSheetOpen(true)}
+        onFeedPet={handleFeedPet}
       />
 
       <MoodCheckInSheet

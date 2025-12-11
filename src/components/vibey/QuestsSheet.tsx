@@ -21,7 +21,7 @@ const QuestsSheet = ({ isOpen, onOpenChange, quests, onCompleteQuest, onGenerate
       <SheetContent>
         <SheetHeader>
           <SheetTitle>Daily Quests</SheetTitle>
-          <SheetDescription>Complete tasks to boost your Vibe Score.</SheetDescription>
+          <SheetDescription>Complete tasks to boost your Happiness Level.</SheetDescription>
         </SheetHeader>
         <ScrollArea className="h-[calc(100%-12rem)] my-4 pr-4">
           <div className="space-y-4">
@@ -38,6 +38,7 @@ const QuestsSheet = ({ isOpen, onOpenChange, quests, onCompleteQuest, onGenerate
                   checked={quest.completed}
                   onCheckedChange={() => onCompleteQuest(quest.id)}
                   className="w-6 h-6"
+                  disabled={quest.completed}
                 />
                 <label
                   htmlFor={`quest-${quest.id}`}

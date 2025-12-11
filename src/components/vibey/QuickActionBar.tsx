@@ -21,7 +21,7 @@ const QuickActionBar = ({ onJournalOpen, onQuestsOpen, onShopOpen }: QuickAction
                 <Button variant="ghost" size="icon" className="w-16 h-16 rounded-full" onClick={onQuestsOpen} aria-label="Daily Quests">
                     <StarIcon className="w-8 h-8 text-primary" />
                 </Button>
-                <Button variant="ghost" size="icon" className="w-16 h-16 rounded-full" onClick={onShopOpen} aria-label="Vibe Shop">
+                <Button variant="ghost" size="icon" className="w-16 h-16 rounded-full" onClick={onShopOpen} aria-label="Customize Pet">
                     <CoinIcon className="w-8 h-8 text-primary" />
                 </Button>
             </div>

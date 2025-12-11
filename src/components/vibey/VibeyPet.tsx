@@ -3,11 +3,27 @@
 import { useMemo } from 'react';
 import { cn } from '@/lib/utils';
 import type { Mood } from '@/app/page';
+import DefaultPet from '@/components/vibey/pets/DefaultPet';
+import TurtlePet from '@/components/vibey/pets/TurtlePet';
+import Hat from '@/components/vibey/accessories/Hat';
+
+export type Skin = 'default' | 'turtle';
+export type Accessory = 'none' | 'hat';
+
+export interface PetProps {
+  mood: Mood;
+  completedQuests: number;
+  totalQuests: number;
+  color: { body: string; shadow: string };
+  healthPercentage: number;
+}
 
 interface VibeyPetProps {
   mood: Mood;
   completedQuests: number;
   totalQuests: number;
+  skin: Skin;
+  accessory: Accessory;
 }
 
 const moodColors: Record<Mood, { body: string; shadow: string }> = {
@@ -18,9 +34,35 @@ const moodColors: Record<Mood, { body: string; shadow: string }> = {
   neutral: { body: '#E5E7EB', shadow: '#9CA3AF' }, // gray-200, gray-400
 };
 
-const VibeyPet = ({ mood, completedQuests, totalQuests }: VibeyPetProps) => {
+const VibeyPet = ({ mood, completedQuests, totalQuests, skin, accessory }: VibeyPetProps) => {
   const healthPercentage = totalQuests > 0 ? completedQuests / totalQuests : 1;
   const petColor = useMemo(() => moodColors[mood] || moodColors.neutral, [mood]);
+
+  const petProps: PetProps = {
+    mood,
+    completedQuests,
+    totalQuests,
+    color: petColor,
+    healthPercentage,
+  };
+
+  const renderSkin = () => {
+    switch (skin) {
+      case 'turtle':
+        return <TurtlePet {...petProps} />;
+      default:
+        return <DefaultPet {...petProps} />;
+    }
+  };
+
+  const renderAccessory = () => {
+    switch (accessory) {
+      case 'hat':
+        return <Hat />;
+      default:
+        return null;
+    }
+  };
 
   return (
     <div className="relative w-64 h-64 md:w-80 md:h-80" aria-label={`Vibey is feeling ${mood}`}>
@@ -32,74 +74,16 @@ const VibeyPet = ({ mood, completedQuests, totalQuests }: VibeyPetProps) => {
       {mood === 'angry' && (
         <div className="absolute -top-4 right-8 transform -rotate-12">
             <svg width="40" height="40" viewBox="0 0 100 100">
-                <path d="M 20,20 L 80,80 M 80,20 L 20,80" stroke="#F87171" strokeWidth="10" strokeLinecap="round" />
+                <path d="M 20,20 L 80,80 M 80,20 L 20,80" stroke={petColor.shadow} strokeWidth="10" strokeLinecap="round" />
             </svg>
         </div>
       )}
-      <svg viewBox="0 0 200 200" className="w-full h-full animate-pet-breath origin-bottom">
-        <defs>
-          <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="8" stdDeviation="4" floodColor="rgba(0,0,0,0.1)" />
-          </filter>
-        </defs>
-        
-        {/* Shadow */}
-        <ellipse cx="100" cy="180" rx="60" ry="10" fill={petColor.shadow} opacity="0.3" />
-
-        {/* Body */}
-        <path
-          d="M 50,180 C 10,180 10,100 50,100 C 70,30 130,30 150,100 C 190,100 190,180 150,180 Z"
-          style={{ fill: petColor.body, transition: 'fill 0.5s ease' }}
-          filter="url(#shadow)"
-          transform-origin="center"
-        />
-
-        {/* Wear and tear effect */}
-        <path 
-           d="M 50,180 C 10,180 10,100 50,100 C 70,30 130,30 150,100 C 190,100 190,180 150,180 Z"
-           fill="rgba(0,0,0,0.1)"
-           style={{
-             clipPath: `inset(${healthPercentage * 100}% 0 0 0)`,
-             transition: 'clip-path 0.5s ease'
-           }}
-        />
-
-        {/* Eyes */}
-        <g style={{ fill: petColor.shadow, transition: 'fill 0.5s ease' }}>
-            {/* Happy */}
-            <g className={cn("transition-opacity duration-300", mood === 'happy' ? 'opacity-100' : 'opacity-0')}>
-                <path d="M 80 110 C 85 120, 95 120, 100 110" stroke={petColor.shadow} strokeWidth="6" fill="none" strokeLinecap="round" />
-                <path d="M 120 110 C 115 120, 105 120, 100 110" stroke={petColor.shadow} strokeWidth="6" fill="none" strokeLinecap="round" />
-            </g>
-            {/* Sad */}
-            <g className={cn("transition-opacity duration-300", mood === 'sad' ? 'opacity-100' : 'opacity-0')}>
-                <circle cx="85" cy="115" r="5" />
-                <circle cx="115" cy="115" r="5" />
-                 <path d="M 88 118 C 83 110, 73 110, 68 118" stroke={petColor.shadow} strokeWidth="6" fill="none" strokeLinecap="round" transform="translate(15, -5)" />
-                <path d="M 118 118 C 113 110, 103 110, 98 118" stroke={petColor.shadow} strokeWidth="6" fill="none" strokeLinecap="round" transform="translate(15, -5)" />
-            </g>
-             {/* Angry */}
-            <g className={cn("transition-opacity duration-300", mood === 'angry' ? 'opacity-100' : 'opacity-0')}>
-                 <line x1="75" y1="110" x2="95" y2="120" stroke={petColor.shadow} strokeWidth="6" strokeLinecap="round" />
-                 <line x1="95" y1="110" x2="75" y2="120" stroke={petColor.shadow} strokeWidth="6" strokeLinecap="round" />
-                 <line x1="125" y1="110" x2="105" y2="120" stroke={petColor.shadow} strokeWidth="6" strokeLinecap="round" />
-                 <line x1="105" y1="110" x2="125" y2="120" stroke={petColor.shadow} strokeWidth="6" strokeLinecap="round" />
-            </g>
-            {/* Neutral/Anxious */}
-            <g className={cn("transition-opacity duration-300", (mood === 'neutral' || mood === 'anxious') ? 'opacity-100' : 'opacity-0')}>
-              <circle cx="85" cy="115" r={mood === 'anxious' ? 7 : 5} className="transition-all" />
-              <circle cx="115" cy="115" r={mood === 'anxious' ? 7 : 5} className="transition-all" />
-            </g>
-        </g>
-        
-        {/* Mouth */}
-         <path d={
-            mood === 'happy' ? "M 90 140 Q 100 150 110 140" :
-            mood === 'sad' ? "M 90 145 Q 100 135 110 145" :
-            "M 90 140 L 110 140"
-         } stroke={petColor.shadow} strokeWidth="5" fill="none" strokeLinecap="round" className="transition-all duration-300" />
-
-      </svg>
+      <div className="relative w-full h-full">
+        {renderSkin()}
+        <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
+          {renderAccessory()}
+        </div>
+      </div>
     </div>
   );
 };

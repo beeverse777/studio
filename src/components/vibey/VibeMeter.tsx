@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 import type { Mood } from '@/app/page';
 
-interface VibeMeterProps {
+interface HappinessMeterProps {
   score: number;
   mood: Mood;
 }
@@ -16,7 +16,7 @@ const moodColors: Record<Mood, string> = {
   neutral: 'hsl(180, 50%, 60%)',
 };
 
-const VibeMeter = ({ score, mood }: VibeMeterProps) => {
+const HappinessMeter = ({ score, mood }: HappinessMeterProps) => {
   const radius = 60;
   const circumference = Math.PI * radius;
   const offset = circumference - (score / 100) * circumference;
@@ -47,10 +47,10 @@ const VibeMeter = ({ score, mood }: VibeMeterProps) => {
       <div className="absolute bottom-[-10px] text-center">
         <span className="text-3xl font-bold text-foreground/90 drop-shadow-sm">{score}</span>
         <span className="text-sm font-medium text-muted-foreground">/100</span>
-        <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">VIBE</p>
+        <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">HAPPINESS</p>
       </div>
     </div>
   );
 };
 
-export default VibeMeter;
+export default HappinessMeter;

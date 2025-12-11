@@ -1,19 +1,19 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { Heart, Star, Coins } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { getNewQuestsAction } from './actions';
 
 import VibeyPet from '@/components/vibey/VibeyPet';
-import VibeMeter from '@/components/vibey/VibeMeter';
+import HappinessMeter from '@/components/vibey/HappinessMeter';
 import MoodCheckInSheet from '@/components/vibey/MoodCheckInSheet';
 import QuestsSheet from '@/components/vibey/QuestsSheet';
 import CrisisMode from '@/components/vibey/CrisisMode';
 import PetNameEditor from '@/components/vibey/PetNameEditor';
 import PointsAnimation from '@/components/vibey/PointsAnimation';
 import QuickActionBar from '@/components/vibey/QuickActionBar';
+import CustomizationSheet from '@/components/vibey/CustomizationSheet';
+import type { Skin, Accessory } from '@/components/vibey/VibeyPet';
 
 export type Mood = 'happy' | 'sad' | 'angry' | 'anxious' | 'neutral';
 export type Quest = { id: number; text: string; completed: boolean };
@@ -27,12 +27,15 @@ const initialQuests: Quest[] = [
 export default function Home() {
   const { toast } = useToast();
   const [petName, setPetName] = useState('Vibey');
-  const [vibeScore, setVibeScore] = useState(78);
+  const [happinessLevel, setHappinessLevel] = useState(78);
   const [mood, setMood] = useState<Mood>('neutral');
   const [quests, setQuests] = useState<Quest[]>(initialQuests);
+  const [currentSkin, setCurrentSkin] = useState<Skin>('default');
+  const [activeAccessory, setActiveAccessory] = useState<Accessory>('none');
 
   const [isMoodSheetOpen, setMoodSheetOpen] = useState(false);
   const [isQuestsSheetOpen, setQuestsSheetOpen] = useState(false);
+  const [isCustomizationSheetOpen, setCustomizationSheetOpen] = useState(false);
 
   const [pointAnimKey, setPointAnimKey] = useState(0);
   const [pointAnimValue, setPointAnimValue] = useState(0);
@@ -48,7 +51,7 @@ export default function Home() {
     if (newMood === 'happy') points = 15;
     if (newMood === 'neutral') points = 5;
 
-    setVibeScore(prev => Math.min(100, prev + points));
+    setHappinessLevel(prev => Math.min(100, prev + points));
     triggerPointsAnimation(points);
     setMoodSheetOpen(false);
     toast({
@@ -62,7 +65,7 @@ export default function Home() {
       prevQuests.map(q => {
         if (q.id === questId && !q.completed) {
           const points = 10;
-          setVibeScore(prev => Math.min(100, prev + points));
+          setHappinessLevel(prev => Math.min(100, prev + points));
           triggerPointsAnimation(points);
           toast({
             title: "Quest completed!",
@@ -94,7 +97,7 @@ export default function Home() {
   return (
     <div className="relative flex h-screen w-full flex-col items-center justify-between overflow-hidden bg-background p-4 pt-8 md:p-8">
       <header className="absolute top-0 left-0 right-0 flex justify-center items-center pt-6 px-6">
-        <VibeMeter score={vibeScore} mood={mood} />
+        <HappinessMeter score={happinessLevel} mood={mood} />
         <div className="absolute top-4 right-4">
           <CrisisMode />
         </div>
@@ -103,7 +106,13 @@ export default function Home() {
       <main className="flex flex-col items-center justify-center flex-grow w-full h-full pt-16 md:pt-24">
         <div className="relative">
           <PointsAnimation key={pointAnimKey} points={pointAnimValue} />
-          <VibeyPet mood={mood} completedQuests={completedQuestsCount} totalQuests={quests.length} />
+          <VibeyPet 
+            mood={mood} 
+            completedQuests={completedQuestsCount} 
+            totalQuests={quests.length}
+            skin={currentSkin}
+            accessory={activeAccessory}
+          />
         </div>
         <PetNameEditor petName={petName} setPetName={setPetName} />
       </main>
@@ -111,7 +120,7 @@ export default function Home() {
       <QuickActionBar 
         onJournalOpen={() => setMoodSheetOpen(true)}
         onQuestsOpen={() => setQuestsSheetOpen(true)}
-        onShopOpen={() => toast({ title: "Coming Soon!", description: "The Vibe Shop is under construction."})}
+        onShopOpen={() => setCustomizationSheetOpen(true)}
       />
 
       <MoodCheckInSheet
@@ -125,6 +134,14 @@ export default function Home() {
         quests={quests}
         onCompleteQuest={handleCompleteQuest}
         onGenerateQuests={handleGenerateQuests}
+      />
+      <CustomizationSheet
+        isOpen={isCustomizationSheetOpen}
+        onOpenChange={setCustomizationSheetOpen}
+        currentSkin={currentSkin}
+        onSkinChange={setCurrentSkin}
+        currentAccessory={activeAccessory}
+        onAccessoryChange={setActiveAccessory}
       />
     </div>
   );

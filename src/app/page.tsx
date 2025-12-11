@@ -44,6 +44,8 @@ export default function Home() {
   const [pointAnimKey, setPointAnimKey] = useState(0);
   const [pointAnimValue, setPointAnimValue] = useState(0);
 
+  const [isPetting, setIsPetting] = useState(false);
+
   const triggerPointsAnimation = (points: number) => {
     setPointAnimValue(points);
     setPointAnimKey(prev => prev + 1);
@@ -105,6 +107,11 @@ export default function Home() {
       description: "Your new daily quests are ready."
     })
   };
+
+  const handlePet = () => {
+    setIsPetting(true);
+    setTimeout(() => setIsPetting(false), 1000);
+  };
   
   const completedQuestsCount = quests.filter(q => q.completed).length;
 
@@ -143,9 +150,9 @@ export default function Home() {
         <div className="relative">
           <PointsAnimation key={pointAnimKey} points={pointAnimValue} />
           <PetHouse />
-          <div className="relative z-10">
+          <div className="relative z-10" onClick={handlePet}>
             <VibeyPet 
-              mood={mood} 
+              mood={isPetting ? 'happy' : mood} 
               completedQuests={completedQuestsCount} 
               totalQuests={quests.length}
               skin={currentSkin}

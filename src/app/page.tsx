@@ -50,15 +50,27 @@ export default function Home() {
   const handleMoodLog = (newMood: Mood) => {
     setMood(newMood);
     let points = 10;
-    if (newMood === 'happy') points = 15;
-    if (newMood === 'neutral') points = 5;
+    let toastDescription = `You earned ${points} Vibe Points.`;
+    
+    if (newMood === 'happy') {
+      points = 15;
+      toastDescription = `You earned ${points} Vibe Points.`;
+    }
+    if (newMood === 'neutral') {
+      points = 5;
+      toastDescription = `You earned ${points} Vibe Points.`;
+    }
+    if (newMood === 'sad') {
+      points = -10;
+      toastDescription = `You lost 10 Vibe Points.`;
+    }
 
-    setHappinessLevel(prev => Math.min(100, prev + points));
+    setHappinessLevel(prev => Math.max(0, Math.min(100, prev + points)));
     triggerPointsAnimation(points);
     setMoodSheetOpen(false);
     toast({
       title: "Mood logged!",
-      description: `You earned ${points} Vibe Points.`,
+      description: toastDescription,
     })
   };
 

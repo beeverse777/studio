@@ -17,6 +17,7 @@ import SplashScreen from '@/components/vibey/SplashScreen';
 import type { Skin, Accessory } from '@/components/vibey/VibeyPet';
 import PetHouse from '@/components/vibey/PetHouse';
 import PlayBall from '@/components/vibey/PlayBall';
+import VibePointsDisplay from '@/components/vibey/VibePointsDisplay';
 
 export type Mood = 'happy' | 'sad' | 'angry' | 'anxious' | 'neutral';
 export type Quest = { id: number; text: string; completed: boolean };
@@ -32,6 +33,7 @@ export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
   const [petName, setPetName] = useState('Vibey');
   const [happinessLevel, setHappinessLevel] = useState(78);
+  const [vibePoints, setVibePoints] = useState(100);
   const [mood, setMood] = useState<Mood>('neutral');
   const [quests, setQuests] = useState<Quest[]>(initialQuests);
   const [currentSkin, setCurrentSkin] = useState<Skin>('default');
@@ -54,20 +56,19 @@ export default function Home() {
 
   const handleMoodLog = (newMood: Mood) => {
     setMood(newMood);
-    let points = 0;
+    let happinessChange = 0;
     let toastDescription = `You've logged your mood.`;
     
     if (newMood === 'happy') {
-      points = 15;
-      toastDescription = `You earned ${points} Vibe Points for feeling happy!`;
+      happinessChange = 15;
+      toastDescription = `Your pet's happiness increased!`;
     } else if (newMood === 'sad' || newMood === 'angry' || newMood === 'anxious') {
-      points = -10;
-      toastDescription = `You lost 10 Vibe Points. Let's complete some quests to feel better!`;
+      happinessChange = -10;
+      toastDescription = `Your pet's happiness decreased. Let's complete some quests!`;
     }
 
-    if (points !== 0) {
-      setHappinessLevel(prev => Math.max(0, Math.min(100, prev + points)));
-      triggerPointsAnimation(points);
+    if (happinessChange !== 0) {
+      setHappinessLevel(prev => Math.max(0, Math.min(100, prev + happinessChange)));
     }
     
     setMoodSheetOpen(false);
@@ -82,7 +83,7 @@ export default function Home() {
       prevQuests.map(q => {
         if (q.id === questId && !q.completed) {
           const points = 10;
-          setHappinessLevel(prev => Math.min(100, prev + points));
+          setVibePoints(prev => prev + points);
           triggerPointsAnimation(points);
           toast({
             title: "Quest completed!",
@@ -116,7 +117,7 @@ export default function Home() {
   
   const handleFeedPet = () => {
     const points = 5;
-    setHappinessLevel(prev => Math.min(100, prev + points));
+    setVibePoints(prev => prev + points);
     triggerPointsAnimation(points);
     setIsEating(true);
     setTimeout(() => setIsEating(false), 1500);
@@ -152,9 +153,10 @@ export default function Home() {
 
   return (
     <div className="relative flex h-screen w-full flex-col items-center justify-between overflow-hidden bg-background p-4 pt-8 md:p-8">
-      <header className="absolute top-0 left-0 right-0 flex justify-center items-center pt-6 px-6">
+      <header className="absolute top-0 left-0 right-0 flex justify-between items-start pt-6 px-6">
+        <VibePointsDisplay points={vibePoints} />
         <HappinessMeter score={happinessLevel} mood={mood} />
-        <div className="absolute top-4 right-4">
+        <div className="w-28 flex justify-end">
           <CrisisMode />
         </div>
       </header>

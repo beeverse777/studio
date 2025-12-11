@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { getNewQuestsAction } from './actions';
 
@@ -13,6 +13,7 @@ import PetNameEditor from '@/components/vibey/PetNameEditor';
 import PointsAnimation from '@/components/vibey/PointsAnimation';
 import QuickActionBar from '@/components/vibey/QuickActionBar';
 import CustomizationSheet from '@/components/vibey/CustomizationSheet';
+import SplashScreen from '@/components/vibey/SplashScreen';
 import type { Skin, Accessory } from '@/components/vibey/VibeyPet';
 
 export type Mood = 'happy' | 'sad' | 'angry' | 'anxious' | 'neutral';
@@ -26,6 +27,7 @@ const initialQuests: Quest[] = [
 
 export default function Home() {
   const { toast } = useToast();
+  const [isLoading, setIsLoading] = useState(true);
   const [petName, setPetName] = useState('Vibey');
   const [happinessLevel, setHappinessLevel] = useState(78);
   const [mood, setMood] = useState<Mood>('neutral');
@@ -93,6 +95,10 @@ export default function Home() {
   };
   
   const completedQuestsCount = quests.filter(q => q.completed).length;
+
+  if (isLoading) {
+    return <SplashScreen onFinished={() => setIsLoading(false)} />;
+  }
 
   return (
     <div className="relative flex h-screen w-full flex-col items-center justify-between overflow-hidden bg-background p-4 pt-8 md:p-8">

@@ -99,7 +99,17 @@ export default {
         'pet-breath': {
           '0%, 100%': { transform: 'scaleY(1) scaleX(1)' },
           '50%': { transform: 'scaleY(1.02) scaleX(1.01)' },
-        }
+        },
+        'fade-in-up': {
+          '0%': {
+            opacity: '0',
+            transform: 'translateY(20px)',
+          },
+          '100%': {
+            opacity: '1',
+            transform: 'translateY(0)',
+          },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -107,6 +117,7 @@ export default {
         'points-float-up': 'points-float-up 1.5s ease-out forwards',
         'breath-guide': 'breath-guide 5s ease-in-out infinite',
         'pet-breath': 'pet-breath 4s ease-in-out infinite',
+        'fade-in-up': 'fade-in-up 0.8s ease-out both',
       },
     },
   },

@@ -108,6 +108,24 @@ export default function Home() {
   
   const completedQuestsCount = quests.filter(q => q.completed).length;
 
+  useEffect(() => {
+    const savedSkin = localStorage.getItem('vibey-skin') as Skin | null;
+    const savedAccessory = localStorage.getItem('vibey-accessory') as Accessory | null;
+    if (savedSkin) setCurrentSkin(savedSkin);
+    if (savedAccessory) setActiveAccessory(savedAccessory);
+  }, []);
+
+  const handleSkinChange = (skin: Skin) => {
+    setCurrentSkin(skin);
+    localStorage.setItem('vibey-skin', skin);
+  }
+
+  const handleAccessoryChange = (accessory: Accessory) => {
+    setActiveAccessory(accessory);
+    localStorage.setItem('vibey-accessory', accessory);
+  }
+
+
   if (isLoading) {
     return <SplashScreen onFinished={() => setIsLoading(false)} />;
   }
@@ -157,9 +175,9 @@ export default function Home() {
         isOpen={isCustomizationSheetOpen}
         onOpenChange={setCustomizationSheetOpen}
         currentSkin={currentSkin}
-        onSkinChange={setCurrentSkin}
+        onSkinChange={handleSkinChange}
         currentAccessory={activeAccessory}
-        onAccessoryChange={setActiveAccessory}
+        onAccessoryChange={handleAccessoryChange}
       />
     </div>
   );

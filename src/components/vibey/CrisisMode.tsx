@@ -9,21 +9,44 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from '@/components/ui/button';
 import LifeRaftIcon from '@/components/icons/LifeRaftIcon';
+import { Progress } from '@/components/ui/progress';
+
+const RELAXATION_DURATION = 5 * 60 * 1000; // 5 minutes
 
 const CrisisMode = () => {
   const [breathText, setBreathText] = useState('Breathe in...');
   const [isOpen, setIsOpen] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    let interval: NodeJS.Timeout;
+    let breathInterval: NodeJS.Timeout;
+    let progressInterval: NodeJS.Timeout;
+    let closeTimeout: NodeJS.Timeout;
+
     if (isOpen) {
       setBreathText('Breathe in...');
-      interval = setInterval(() => {
+      setProgress(0);
+      
+      breathInterval = setInterval(() => {
         setBreathText(prev => (prev === 'Breathe in...' ? 'Breathe out...' : 'Breathe in...'));
       }, 5000);
+
+      const startTime = Date.now();
+      progressInterval = setInterval(() => {
+        const elapsedTime = Date.now() - startTime;
+        const newProgress = Math.min(100, (elapsedTime / RELAXATION_DURATION) * 100);
+        setProgress(newProgress);
+      }, 1000);
+
+      closeTimeout = setTimeout(() => {
+        setIsOpen(false);
+      }, RELAXATION_DURATION);
+
     }
     return () => {
-      if (interval) clearInterval(interval);
+      clearInterval(breathInterval);
+      clearInterval(progressInterval);
+      clearTimeout(closeTimeout);
     };
   }, [isOpen]);
 
@@ -45,6 +68,10 @@ const CrisisMode = () => {
           <p className="text-2xl md:text-3xl font-medium text-foreground/80 tracking-wider">
             {breathText}
           </p>
+        </div>
+        <div className="absolute bottom-24 w-full px-8">
+          <Progress value={progress} className="w-full h-2"/>
+          <p className="text-center text-xs text-muted-foreground mt-2">5-minute relaxation session</p>
         </div>
         <DialogClose asChild>
           <Button variant="outline" className="absolute bottom-8 rounded-full">Close</Button>

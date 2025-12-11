@@ -10,8 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        body: ['Poppins', 'sans-serif'],
+        headline: ['Poppins', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
@@ -88,10 +88,25 @@ export default {
             height: '0',
           },
         },
+        'points-float-up': {
+          '0%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+          '100%': { opacity: '0', transform: 'translateY(-100px) scale(0.5)' },
+        },
+        'breath-guide': {
+          '0%, 100%': { transform: 'scale(0.8)' },
+          '50%': { transform: 'scale(1)' },
+        },
+        'pet-breath': {
+          '0%, 100%': { transform: 'scaleY(1) scaleX(1)' },
+          '50%': { transform: 'scaleY(1.02) scaleX(1.01)' },
+        }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'points-float-up': 'points-float-up 1.5s ease-out forwards',
+        'breath-guide': 'breath-guide 5s ease-in-out infinite',
+        'pet-breath': 'pet-breath 4s ease-in-out infinite',
       },
     },
   },
